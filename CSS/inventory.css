@@ -1,0 +1,253 @@
+
+.container {
+    padding: 60px 0px;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 50px;
+    color: var(--white);
+}
+
+
+.car-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+
+.car-item {
+    background: var(--lighter-black);
+    border-radius: var(--radius);
+    overflow: hidden;
+    text-align: center;
+    position: relative;
+    transition: transform 0.3s ease;
+    backface-visibility: hidden; 
+}
+.car-item p{
+    color: var(--hot-orange);
+}
+
+.car-item:has(.modal-logic:not(:checked)):hover {
+    transform: translateY(-6px);
+}
+
+.car-item img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.car-item h3 {
+    padding: 15px 0;
+    font-size: 16px;
+    color: var(--white);
+}
+
+
+.car-trigger {
+    position: relative;
+    display: block;
+    cursor: pointer;
+    border-radius: var(--radius) var(--radius) 0 0;
+    overflow: hidden;
+}
+
+.hover-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+
+.modal-logic:not(:checked) + .car-trigger:hover .hover-overlay {
+    opacity: 1;
+}
+
+.hover-overlay span {
+    padding: 12px 28px;
+    background: var(--hot-orange);
+    color: var(--white);
+    font-weight: 700;
+    border-radius: 30px;
+    letter-spacing: 1px;
+}
+
+
+.modal-logic {
+    display: none;
+}
+
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+
+.modal-logic:checked ~ .modal-overlay {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+
+.modal-box {
+    background: var(--lighter-black);
+    width: 90%;
+    max-width: 1050px;
+    display: flex;
+    border-radius: var(--radius);
+    overflow: hidden;
+    position: relative;
+    border: 1px solid #333;
+    transform: scale(0.9) translateY(20px);
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), opacity 0.4s ease;
+}
+
+
+.modal-logic:checked ~ .modal-overlay .modal-box {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+
+.modal-flex {
+    display: flex;
+    flex-direction: row;
+    width: 100%; 
+}
+
+.modal-img {
+    flex: 1.3;
+    background: #000;
+}
+
+.modal-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.modal-info {
+    flex: 1;
+    padding: 50px;
+}
+
+.modal-info h2 {
+    margin-top: 0;
+    font-size: 2rem;
+    color: var(--hot-orange);
+}
+
+.modal-info .price {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin: 20px 0;
+    color: var(--hot-orange);
+}
+
+.modal-info ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 25px;
+}
+
+.modal-info ul li {
+    font-size: 14px;
+    padding: 8px 0;
+    border-bottom: 1px solid #333;
+}
+
+.modal-info ul li strong {
+    color: var(--hot-orange);
+}
+
+
+.close-x {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 35px;
+    color: var(--white);
+    cursor: pointer;
+    z-index: 10;
+}
+
+.close-x:hover {
+    color: var(--hot-orange);
+}
+
+
+.modal-logic:checked + .car-trigger .hover-overlay {
+    opacity: 0 !important;
+    display: none;
+}
+
+
+.btn-buy {
+    display: inline-block;
+    padding: 12px 30px;
+    background: var(--hot-orange);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-buy:hover {
+    background: #ff5722;
+}
+
+
+@media (max-width: 1200px) {
+    .car-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .modal-flex {
+        flex-direction: column;
+    }
+
+    .modal-img {
+        height: 260px;
+    }
+    
+    .modal-box {
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .car-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-info {
+        padding: 20px;
+    }
+}
